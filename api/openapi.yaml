@@ -58,7 +58,7 @@ paths:
       tags:
         - "Пользователи"
       summary: Возвращает определенного пользователя
-      
+
       responses:
         "200":
           description: "Пользователь найден"
@@ -140,6 +140,152 @@ paths:
         "404":
           description: Пользователь не найден
       deprecated: false
+
+
+  /events:
+    post:
+      tags:
+        - "Мероприятия"
+      summary: Создает мероприятие
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - organizer
+                - eventName
+              properties:
+                organizer:
+                  type: integer
+                eventName:
+                  type: string
+                date:
+                  type: integer
+                start:
+                  type: integer
+                end:
+                  type: integer
+                description:
+                  type: string
+                type:
+                  type: string
+                tags: 
+                  type: object
+      responses:
+        "201":
+          description: "Мероприятие создано"
+    get:
+      tags:
+        - "Мероприятия"      
+      responses:
+        "200": 
+          description: "ok"
+      summary: Получает список мероприятий
+      deprecated: false
+  
+  /events/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: 
+        - "Мероприятия"
+      summary: Возвращает определенное мероприятие
+      responses:
+        "200":
+          description: "ok"
+        "404":
+          description: Мероприятие не найдено
+
+    put:
+      tags:
+        - "Мероприятия"
+      summary: Обновляет определенное событие полностью
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - organizer
+                - eventName
+                - date
+                - start
+                - end
+                - description
+                - type
+                - tags
+              properties:
+                organizer:
+                  type: integer
+                eventName:
+                  type: string
+                date:
+                  type: integer
+                start:
+                  type: integer
+                end:
+                  type: integer
+                description:
+                  type: string
+                type:
+                  type: string
+                tags: 
+                  type: object
+      responses:        
+        "200":
+          description: "ok"
+        "404":
+          description: Мероприятие не найдено
+      deprecated: false
+
+    patch:
+      tags:
+        - "Мероприятия"
+      summary: Обновляет определенное событие частично
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                organizer:
+                  type: integer
+                eventName:
+                  type: string
+                date:
+                  type: integer
+                start:
+                  type: integer
+                end:
+                  type: integer
+                description:
+                  type: string
+                type:
+                  type: string
+                tags: 
+                  type: object
+      responses:
+        "200":
+          description: "ok"
+        "404":
+          description: Мероприятие не найдено
+      deprecated: false
     
-    
-    
+    delete:
+      tags:
+        - "Мероприятия"
+      summary: Удаляет определенное мероприятие
+      responses:
+        "200":
+          description: "ok"
+        "404":
+          description: Мероприятие не найдено
+      deprecated: false
