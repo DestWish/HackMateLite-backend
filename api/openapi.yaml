@@ -411,6 +411,62 @@ paths:
           description: Мероприятие не найдено
       deprecated: false
 
+  /events/{id}/join:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      tags:
+        - "Мероприятия"
+      summary: Запись на участие в мероприятии
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: "ok"
+        "404":
+          description: "Event not found"
+        "409":
+          description: Пользователь уже записан на это мероприятие
+
+    delete:
+      tags:
+        - "Мероприятия"
+      summary: Отмена Записи на участие в мероприятии
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: "ok"
+        "404":
+          description: "Event not found"
+
+  /events/{id}/participants:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags:
+        - "Мероприятия"
+      summary: Получаем пользователей(какое то количество, условно - всех)
+      responses:
+        "200": 
+          description: Пользователи получены
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ShortUserResponse"
+        "404":
+          description: "Event not found"
+
 components:
   securitySchemes:
     BearerAuth:
