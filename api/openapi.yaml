@@ -4,14 +4,94 @@ info:
   version: "0.1.1"
 
 paths:
+  /auth/login:
+    post:
+      tags:
+        - "login"
+        - "Пользователи"
+      summary: Позволяет войти в свой аккаунт
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - login
+                - password
+              properties:
+                login:
+                  type: string
+                  description: Логин или email
+                password: 
+                  type: string
+      responses:
+        "200": 
+          description: Успешная авторизация
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                    example: bearer
+
+  /auth/github:
+    post:
+      tags:
+        - "login"
+        - "Пользователи"
+      summary: Авторизация через GitHub
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - code
+              properties:
+                code:
+                  type: string
+      responses:
+        "200":
+          description: Успешная авторизация через GitHub 
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                    example: bearer
+        "400":
+          description: Просроченый или невалидный code
+        
+
   /users:
     post:
       tags:
         - "Пользователи"
+        - "login"
       summary: Создать нового пользователя
       responses:
         "201": 
           description: Пользователь успешно создан
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                    example: bearer
       requestBody:
         required: true
         content:
@@ -58,7 +138,8 @@ paths:
       tags:
         - "Пользователи"
       summary: Возвращает определенного пользователя
-
+      security:
+        - BearerAuth: []
       responses:
         "200":
           description: "Пользователь найден"
@@ -69,6 +150,8 @@ paths:
       tags:
         - "Пользователи"
       summary: Обновляем параметры пользователя целиком
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -105,6 +188,8 @@ paths:
       tags:
         - "Пользователи"
       summary: Обновляет параметры пользователя частично
+      security:
+        - BearerAuth: []
       requestBody:
         content:
           application/json:
@@ -134,6 +219,8 @@ paths:
       tags:
         - "Пользователи"
       summary: Удаляет определенного пользователя
+      security:
+        - BearerAuth: []
       responses:
         "200":
           description: "ok"
@@ -147,6 +234,8 @@ paths:
       tags:
         - "Мероприятия"
       summary: Создает мероприятие
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -206,6 +295,8 @@ paths:
       tags:
         - "Мероприятия"
       summary: Обновляет определенное событие полностью
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -249,6 +340,8 @@ paths:
       tags:
         - "Мероприятия"
       summary: Обновляет определенное событие частично
+      security:
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -283,9 +376,18 @@ paths:
       tags:
         - "Мероприятия"
       summary: Удаляет определенное мероприятие
+      security:
+        - BearerAuth: []
       responses:
         "200":
           description: "ok"
         "404":
           description: Мероприятие не найдено
       deprecated: false
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
